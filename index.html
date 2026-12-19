@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Aditya Karwande | Portfolio</title>
+
+    <style>
+
+        /* General Styling */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #080808;
+            color: white;
+            width: 100%;
+        }
+
+        img,
+        video {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Navigation */
+
+        header {
+            background: #111;
+            padding: 20px 8%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            color: #ff004f;
+            font-size: 28px;
+        }
+
+        nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ff004f;
+        }
+
+        /* Home Section With PNG Background */
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: 50px 10%;
+        }
+
+        /* Guitar PNG Background */
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+
+            background-image: url("my.png");
+            background-size: auto 100%;
+            background-position: right center;
+            background-repeat: no-repeat;
+        }
+
+        /* Dark Overlay For Readable Text */
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -3;
+
+            background: linear-gradient(
+                90deg,
+                #080808 0%,
+                #080808 33%,
+                #080808e8 51%,
+                #08080822 100%
+            );
+        }
+
+        .hero-content {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .hero h3 {
+            font-size: 24px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin: 15px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .hero h2 {
+            font-size: 30px;
+            min-height: 1.4em;
+        }
+
+        .hero span {
+            color: #ff004f;
+        }
+
+        .hero p {
+            margin: 25px 0;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        /* Buttons */
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #ff004f;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #c9003e;
+            transform: scale(1.05);
+        }
+
+        /* All Sections */
+
+        section {
+            padding: 80px 10%;
+        }
+
+        .heading {
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 40px;
+        }
+
+        /* About Section */
+
+        #about {
+            background: #151515;
+        }
+
+        #about p {
+            font-size: 18px;
+            line-height: 1.9;
+            text-align: center;
+        }
+
+        /* Skills Section */
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .skill {
+            background: #222;
+            padding: 35px;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1 1 200px;
+            min-width: 0;
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            transform: translateY(-10px);
+            background: #333;
+        }
+
+        .skill h3 {
+            color: #ff004f;
+            margin-bottom: 15px;
+        }
+
+        /* Projects Section */
+
+        #projects {
+            background: #151515;
+        }
+
+        .projects-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .project {
+            background: #262626;
+            padding: 30px;
+            border-radius: 10px;
+            flex: 1 1 250px;
+            min-width: 0;
+            overflow-wrap: anywhere;
+            transition: 0.3s;
+        }
+
+        .project:hover {
+            transform: translateY(-10px);
+            background: #ff004f;
+        }
+
+        .project h2 {
+            margin-bottom: 15px;
+        }
+
+        .project p {
+            line-height: 1.7;
+        }
+
+        /* Contact Section */
+
+        form {
+            max-width: 600px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            padding: 15px;
+            background: #262626;
+            border: none;
+            outline: none;
+            color: white;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        form input:focus,
+        form textarea:focus {
+            outline: 2px solid #ff004f;
+        }
+
+        form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        #formMessage {
+            margin-top: 15px;
+            text-align: center;
+            color: #ff658f;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #111;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* Tablet Responsive */
+
+        @media screen and (max-width: 1024px) {
+
+            .hero {
+                padding: 60px 6%;
+            }
+
+            .hero h1 {
+                font-size: clamp(30px, 5vw, 50px);
+            }
+
+            .hero h2 {
+                font-size: clamp(20px, 3vw, 30px);
+            }
+
+            .projects-container,
+            .skills-container {
+                gap: 20px;
+            }
+        }
+
+        /* Mobile Responsive */
+
+        @media screen and (max-width: 768px) {
+
+            header {
+                padding: 15px 5%;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            nav ul li a {
+                font-size: 14px;
+            }
+
+            .hero {
+                min-height: 75vh;
+                padding: 40px 6%;
+                text-align: center;
+                justify-content: center;
+            }
+
+            /* Full PNG On Mobile */
+
+            .hero::before {
+                background-size: contain;
+                background-position: center;
+            }
+
+            .hero::after {
+                background: #080808cc;
+            }
+
+            .hero-content {
+                width: 100%;
+            }
+
+            .hero h1 {
+                font-size: clamp(28px, 8vw, 40px);
+            }
+
+            .hero h2 {
+                font-size: clamp(18px, 5vw, 26px);
+            }
+
+            .hero h3 {
+                font-size: 18px;
+            }
+
+            .hero p {
+                font-size: 15px;
+                line-height: 1.7;
+            }
+
+            section {
+                padding: 50px 5%;
+            }
+
+            .heading {
+                font-size: 28px;
+            }
+
+            .skills-container,
+            .projects-container {
+                flex-direction: column;
+            }
+
+            .skill,
+            .project {
+                width: 100%;
+                flex: none;
+                padding: 25px;
+            }
+
+            form {
+                width: 100%;
+            }
+
+            .btn {
+                padding: 12px 20px;
+                font-size: 15px;
+            }
+
+            footer {
+                padding: 20px 5%;
+                font-size: 13px;
+            }
+        }
+
+        /* Small Mobile Screens */
+
+        @media screen and (max-width: 480px) {
+
+            .logo {
+                font-size: 24px;
+            }
+
+            nav ul {
+                gap: 10px;
+            }
+
+            nav ul li a {
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .hero h2 {
+                font-size: 20px;
+            }
+
+            .heading {
+                font-size: 25px;
+            }
+
+            #about p {
+                font-size: 15px;
+            }
+        }
+
+        /* Reduced Motion */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            .skill,
+            .project,
+            .btn {
+                transition: none;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header>
+        <nav>
+
+            <h2 class="logo">
+                Aditya's Portfolio
+            </h2>
+
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <h3>Hello, My Name Is</h3>
+
+            <h1>Aditya Karwande</h1>
+
+            <h2>
+                I am a <span id="typing"></span>
+            </h2>
+
+            <p>
+                Welcome to my personal portfolio website.
+                I love creating beautiful and responsive
+                websites using HTML, CSS and JavaScript.
+            </p>
+
+            <a href="#contact" class="btn">
+                Contact Me
+            </a>
+
+        </div>
+       
+
+
+    </section>
+
+    <!-- About Section -->
+
+    <section id="about">
+
+        <h1 class="heading">About Me</h1>
+
+        <p>
+            Hello! I am a passionate web developer.
+            I enjoy learning new technologies and building
+            creative websites. My goal is to become a
+            professional full-stack developer.
+        </p>
+
+    </section>
+
+    <!-- Skills Section -->
+
+    <section id="skills">
+
+        <h1 class="heading">My Skills</h1>
+
+        <div class="skills-container">
+
+            <div class="skill">
+                <h3>HTML</h3>
+                <p>Website Structure</p>
+            </div>
+
+            <div class="skill">
+                <h3>CSS</h3>
+                <p>Website Styling</p>
+            </div>
+
+            <div class="skill">
+                <h3>JavaScript</h3>
+                <p>Website Interactivity</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Projects Section -->
+
+    <section id="projects">
+
+        <h1 class="heading">My Projects</h1>
+
+        <div class="projects-container">
+
+            <div class="project">
+
+                <h2>Portfolio Website</h2>
+
+                <p>
+                    Personal portfolio using HTML,
+                    CSS and JavaScript.
+                </p>
+
+            </div>
+
+            <div class="project">
+
+                <h2>Calculator</h2>
+
+                <p>
+                    A simple calculator project
+                    using JavaScript.
+                </p>
+
+            </div>
+
+            <div class="project">
+
+                <h2>Landing Page</h2>
+
+                <p>
+                    A modern landing page
+                    with responsive design.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Contact Section -->
+
+    <section id="contact">
+
+        <h1 class="heading">Contact Me</h1>
+
+        <form id="contactForm">
+
+            <input
+                type="text"
+                placeholder="Your Name"
+                aria-label="Your Name"
+                required
+            >
+
+            <input
+                type="email"
+                placeholder="Your Email"
+                aria-label="Your Email"
+                required
+            >
+
+            <textarea
+                placeholder="Your Message"
+                aria-label="Your Message"
+                required
+            ></textarea>
+
+            <button type="submit" class="btn">
+                Send Message
+            </button>
+
+        </form>
+
+        <p id="formMessage" role="status"></p>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © 2026 Aditya Karwande.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <!-- JavaScript -->
+
+    <script>
+
+        // Typing Animation
+
+        const words = [
+            "Web Developer",
+            "Frontend Developer",
+            "Programmer"
+        ];
+
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        const typingElement =
+            document.getElementById("typing");
+
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        function typeEffect() {
+
+            if (reduceMotion) {
+                typingElement.textContent = words[0];
+                return;
+            }
+
+            const currentWord = words[wordIndex];
+
+            if (isDeleting) {
+                charIndex--;
+            } else {
+                charIndex++;
+            }
+
+            typingElement.textContent =
+                currentWord.substring(0, charIndex);
+
+            let typingSpeed = isDeleting ? 60 : 100;
+
+            if (!isDeleting &&
+                charIndex === currentWord.length) {
+
+                typingSpeed = 1500;
+                isDeleting = true;
+
+            } else if (
+                isDeleting &&
+                charIndex === 0
+            ) {
+
+                isDeleting = false;
+
+                wordIndex =
+                    (wordIndex + 1) % words.length;
+
+                typingSpeed = 400;
+            }
+
+            setTimeout(typeEffect, typingSpeed);
+        }
+
+        typeEffect();
+
+        // Contact Form Demo
+
+        const contactForm =
+            document.getElementById("contactForm");
+
+        contactForm.addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+                document.getElementById(
+                    "formMessage"
+                ).textContent =
+                    "Your form is working! Connect an email service to receive messages.";
+
+                contactForm.reset();
+            }
+        );
+
+    </script>
+
+</body>
+</html>
